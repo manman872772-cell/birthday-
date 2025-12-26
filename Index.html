@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎉 Happy Birthday Shreya 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      background: linear-gradient(270deg, #1d2671, #c33764);
+      background-size: 400% 400%;
+      animation: bgMove 12s ease infinite;
+      color: white;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: 0%}
+      100% {background-position: 100%}
+    }
+
+    h1 {
+      margin-top: 70px;
+      font-size: 44px;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      font-weight: 300;
+      margin-top: 10px;
+    }
+
+    #countdown {
+      font-size: 22px;
+      margin-top: 20px;
+      color: #ffd6e8;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      background: #ff4d88;
+      color: white;
+      cursor: pointer;
+    }
+
+    #message {
+      display: none;
+      margin-top: 30px;
+      font-size: 22px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-900px); opacity: 0;}
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<h1>🎂 Happy Birthday, Shreya 🎂</h1>
+<h2>To someone who makes life brighter ✨</h2>
+
+<div id="countdown"></div>
+
+<button onclick="startSurprise()">Open Your Surprise 🎁</button>
+
+<div id="message">
+  🎉 Surprise, Shreya 🎉<br><br>
+  On this special day, I just want you to know how truly amazing you are.<br>
+  Your smile, your kindness, and your presence make a difference 💖<br><br>
+  I’m grateful to have you as a friend — today and always.<br>
+  May your life be filled with happiness, success, and unforgettable moments 🌟<br><br>
+  🎈 Enjoy every second of your day 🎈
+</div>
+
+<audio id="music">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<script>
+  // Countdown
+  const birthday = new Date("February 14, 2026 00:00:00").getTime();
+  setInterval(() => {
+    const now = new Date().getTime();
+    const gap = birthday - now;
+
+    const days = Math.floor(gap / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((gap / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((gap / (1000 * 60)) % 60);
+    const seconds = Math.floor((gap / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `⏳ ${days} Days ${hours}h ${minutes}m ${seconds}s to go`;
+  }, 1000);
+
+  function startSurprise() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("music").play();
+    createHearts();
+    startConfetti();
+  }
+
+  function createHearts() {
+    setInterval(() => {
+      let heart = document.createElement("div");
+      heart.innerHTML = "💖";
+      heart.className = "heart";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = "100%";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 400);
+  }
+
+  // Confetti
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let confetti = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 180; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 10,
+        color: `hsl(${Math.random()*360},100%,60%)`
+      });
+    }
+    animateConfetti();
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.fillStyle = c.color;
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      c.y += Math.cos(c.d) + 2;
+      if (c.y > canvas.height) c.y = 0;
+    });
+    requestAnimationFrame(animateConfetti);
+  }
+</script>
+
+</body>
+</html>i
